@@ -1,0 +1,27 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>GamingStore.Frontend</RootNamespace>
+    <AssemblyName>GamingStore.Frontend</AssemblyName>
+    <StartupObject>GamingStore.Frontend.Program</StartupObject>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Project\Project.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="..\Project\bin\Debug\games.txt" Link="games.txt" Condition="Exists('..\Project\bin\Debug\games.txt')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Project\bin\Debug\sales.txt" Link="sales.txt" Condition="Exists('..\Project\bin\Debug\sales.txt')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="..\Project\bin\Debug\customers.txt" Link="customers.txt" Condition="Exists('..\Project\bin\Debug\customers.txt')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+  </ItemGroup>
+</Project>
